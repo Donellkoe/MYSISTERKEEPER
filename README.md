@@ -2,6 +2,8 @@
 
 A responsive, community-style website built with plain HTML, CSS, and JavaScript. Open `index.html` directly in a modern browser, or serve this folder with any static web server.
 
+The published site uses the custom domain [https://waosk.com](https://waosk.com).
+
 The Home page is styled as a community mission poster, with the logo, impact areas, photo collage, mission statement, and contact details.
 
 ## Editing the site
@@ -14,3 +16,14 @@ The Home page is styled as a community mission poster, with the logo, impact are
 - Videos use YouTube links and play in an embedded player. Add a YouTube watch, share, embed, or Shorts URL.
 
 Developer mode is available only when opening the site locally (`file://`) or on `localhost`; it is hidden on the public GitHub Pages site. This is a static front-end demo, not server-side authentication: edits are local to the current browser and are not shared across visitors.
+
+## Custom domain DNS
+
+GitHub Pages is configured for `waosk.com`. At the domain provider, point the apex (`@`) to GitHub Pages using these A records:
+
+- `185.199.108.153`
+- `185.199.109.153`
+- `185.199.110.153`
+- `185.199.111.153`
+
+Optionally add matching AAAA records for IPv6 and a `www` CNAME pointing to `donellkoe.github.io`. DNS changes can take up to 24 hours to propagate.
