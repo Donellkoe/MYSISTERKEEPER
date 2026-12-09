@@ -1,1 +1,16 @@
-# MYSISTERKEEPER
+# WEAREOURSISTERSKEEPER
+
+A responsive, community-style website built with plain HTML, CSS, and JavaScript. Open `index.html` directly in a modern browser, or serve this folder with any static web server.
+
+The Home page is styled as a community mission poster, with the logo, impact areas, photo collage, mission statement, and contact details.
+
+## Editing the site
+
+- Turn on **Developer mode** to add, edit, or remove pages, manage videos, and add or remove photos in the Photos gallery. Photos selected from your device are resized and stored in this browser only; they are not uploaded.
+- In Developer mode, use **Add logo** in the editor banner to select a device image. The logo is automatically resized/compressed and saved in this browser; use **Change logo** or **Remove current logo** to manage it.
+- Open **Contact** in Developer mode to edit the public email, phone, location, availability, and introductory message.
+- Page text, video links, appearance, and custom colors are stored in this browser using `localStorage`.
+- The default palette uses white surfaces with blue and green accents. Use the sun/moon button to switch between light and dark mode. In Developer mode, **Customize colors** changes the accent and dark mode background; **Reset green, blue & white** restores the palette.
+- Videos use YouTube links and play in an embedded player. Add a YouTube watch, share, embed, or Shorts URL.
+
+This is a front-end demo: changes are local to the current browser and are not shared across visitors.

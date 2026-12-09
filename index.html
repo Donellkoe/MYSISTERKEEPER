@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f2f8f5">
+    <meta name="description" content="WEAREOURSISTERSKEEPER — a community built around showing up for one another.">
+    <title>WEAREOURSISTERSKEEPER — A community that keeps you</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="WEAREOURSISTERSKEEPER home">
+          <span class="brand-mark" aria-hidden="true"><img class="brand-logo-image" id="brand-logo-image" alt=""><span class="brand-mark-fallback" id="brand-mark-fallback">M<span>+</span></span></span>
+          <span class="brand-name">WEAREOUR<span>SISTERSKEEPER</span></span>
+        </a>
+        <div class="topbar-actions">
+          <button class="icon-button theme-toggle" id="mode-toggle" type="button" aria-label="Switch to light mode" title="Switch appearance">
+            <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.4 8.4 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"></path></svg>
+            <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+          </button>
+          <button class="developer-toggle" id="developer-toggle" type="button"><span class="toggle-dot"></span><span id="developer-label">Developer mode</span></button>
+          <button class="avatar avatar-small" type="button" aria-label="Your profile">D</button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="left-rail" aria-label="Main navigation">
+          <div class="profile-card">
+            <div class="profile-cover"></div>
+            <div class="profile-details">
+              <div class="avatar avatar-large">M</div>
+              <strong>WEAREOURSISTERSKEEPER</strong>
+              <span>A community that keeps you</span>
+              <div class="profile-stats"><span><b>2.4k</b> sisters</span><i></i><span><b>18</b> circles</span></div>
+            </div>
+          </div>
+          <div class="rail-label">YOUR SPACE</div>
+          <nav id="page-navigation" class="page-navigation"></nav>
+          <div class="rail-note">
+            <span class="note-icon">✦</span>
+            <p>There is strength in showing up for one another.</p>
+            <span>— The WEAREOURSISTERSKEEPER promise</span>
+          </div>
+          <div class="rail-footer">© <span id="year"></span> WEAREOURSISTERSKEEPER</div>
+        </aside>
+
+        <main id="main-content" class="main-content" tabindex="-1"></main>
+
+        <aside class="right-rail" aria-label="Community highlights">
+          <section class="welcome-card">
+            <div class="eyebrow">A LITTLE REMINDER</div>
+            <h2>You don’t have to do it all alone.</h2>
+            <p>Find your people. Share your story. Keep each other close.</p>
+            <button type="button" class="text-link" data-navigate="community">Find your circle <span>→</span></button>
+          </section>
+          <section class="right-section">
+            <div class="section-heading"><h3>Coming together</h3><span class="live-dot"></span></div>
+            <article class="event-card">
+              <div class="event-date"><b data-event-days="9"></b><span data-event-month="9"></span></div>
+              <div><strong>Sisterhood Sunday</strong><p>Online · 11:00 AM</p></div>
+            </article>
+            <article class="event-card">
+              <div class="event-date"><b data-event-days="13"></b><span data-event-month="13"></span></div>
+              <div><strong>Tea &amp; real talk</strong><p>Community room · 6:30 PM</p></div>
+            </article>
+            <button class="subtle-link" type="button" data-navigate="events">See all gatherings <span>→</span></button>
+          </section>
+          <section class="right-section community-prompt">
+            <div class="section-heading"><h3>Today’s intention</h3><span class="sparkle">✧</span></div>
+            <p>“I can be a work in progress and still be worthy of love, care, and community.”</p>
+            <span class="prompt-byline">A note for your heart</span>
+          </section>
+          <div class="right-footer"><a href="#about" data-navigate="about">About</a><a href="#community" data-navigate="community">Guidelines</a><a href="#contact" data-navigate="contact">Contact</a></div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog id="editor-dialog" class="editor-dialog"></dialog>
+  </body>
+</html>
