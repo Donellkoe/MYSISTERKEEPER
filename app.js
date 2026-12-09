@@ -5,6 +5,7 @@
   if (privateEditorHost) document.body.classList.add("private-editor-available");
 
   const STORAGE_KEY = "mysisterskeeper-site-v1";
+  const bundledLogoPath = "assets/waosk-logo.png";
   const defaultState = {
     appearance: "light",
     colors: { gold: "#1d5ca6", background: "#0c2645" },
@@ -128,7 +129,12 @@
   function safePhotoSource(value) {
     const url = safeImageUrl(value);
     if (url) return url;
+    if (value === bundledLogoPath) return new URL(bundledLogoPath, document.baseURI).href;
     return /^data:image\/(?:jpeg|png|webp);base64,[\w+/]+=*$/.test(String(value)) ? value : "";
+  }
+
+  function getLogoSource() {
+    return safePhotoSource(state.logo) || safePhotoSource(bundledLogoPath);
   }
 
   function applyAppearance() {
@@ -147,7 +153,7 @@
   function applyBrandLogo() {
     const image = document.querySelector("#brand-logo-image");
     const fallback = document.querySelector("#brand-mark-fallback");
-    const logo = safePhotoSource(state.logo);
+    const logo = getLogoSource();
     document.querySelector(".brand-mark").classList.toggle("has-custom-logo", Boolean(logo));
     image.hidden = !logo;
     fallback.hidden = Boolean(logo);
@@ -196,7 +202,7 @@
     const heading = page.kind === "home" ? "" : `<div class="page-heading"><div><div class="eyebrow">WEAREOURSISTERSKEEPER COMMUNITY</div><h1>${escapeHtml(page.title)}</h1><p>${escapeHtml(page.description || "")}</p></div>
       ${canEdit ? `<div class="heading-actions">${page.kind === "contact" ? `<button class="outline-button" type="button" data-action="edit-contact">✎ Edit contact details</button>` : ""}<button class="outline-button" type="button" data-action="edit-page">✎ Edit page</button></div>` : ""}</div>`;
     return `${heading}
-      <div class="dev-banner"><strong>Developer mode is on</strong><span>Changes are saved in this browser.</span><div class="dev-banner-actions"><button class="outline-button" type="button" data-action="edit-logo">◎ ${state.logo ? "Change logo" : "Add logo"}</button><button class="outline-button" type="button" data-action="theme-settings">◉ Customize colors</button></div></div>
+      <div class="dev-banner"><strong>Developer mode is on</strong><span>Changes are saved in this browser.</span><div class="dev-banner-actions"><button class="outline-button" type="button" data-action="edit-logo">◎ Change logo</button><button class="outline-button" type="button" data-action="theme-settings">◉ Customize colors</button></div></div>
       <div class="color-settings" id="color-settings">
         <label class="color-control">Accent <input type="color" id="gold-color" value="${escapeHtml(state.colors.gold)}"></label>
         <label class="color-control">Dark mode background <input type="color" id="background-color" value="${escapeHtml(state.colors.background)}"></label>
@@ -219,7 +225,7 @@
       if (photos.length === 5) break;
       if (!photos.some((photo) => photo.id === samplePhoto.id || photo.url === samplePhoto.url)) photos.push(samplePhoto);
     }
-    const logo = safePhotoSource(state.logo);
+    const logo = getLogoSource();
     const contactPhone = state.contact.phone || "+27 69 150 1046";
     const contactHref = contactPhone.replace(/[^\d+]/g, "");
     const purposeCards = [
@@ -382,7 +388,7 @@
   function openLogoDialog() {
     dialog.classList.remove("photo-viewer-dialog");
     dialog.innerHTML = `<button class="dialog-close" type="button" data-action="close-dialog" aria-label="Close">×</button><h2>Website logo</h2><p>Choose an image from this device. The logo will be automatically resized and compressed, then saved in this browser.</p>
-      ${state.logo ? `<div class="logo-editor-preview"><img src="${escapeHtml(safePhotoSource(state.logo))}" alt="Current website logo"></div>` : ""}
+      <div class="logo-editor-preview"><img src="${escapeHtml(getLogoSource())}" alt="Current website logo"></div>
       <form id="logo-form"><label class="field-label" for="logo-file">Logo image</label><input id="logo-file" name="file" type="file" accept="image/*" required>
       <span class="photo-file-note">PNG, JPEG, or WebP. The image is resized to fit a compact 120 KB limit.</span>
       <div class="editor-actions">${state.logo ? `<button class="subtle-button" type="button" data-action="remove-logo">Remove current logo</button>` : ""}<button class="outline-button" type="button" data-action="close-dialog">Cancel</button><button class="gold-button" type="submit">Save logo</button></div></form>`;

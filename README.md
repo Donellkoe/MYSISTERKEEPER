@@ -9,7 +9,7 @@ The Home page is styled as a community mission poster, with the logo, impact are
 ## Editing the site
 
 - Turn on **Developer mode** to add, edit, or remove pages, manage videos, and add or remove photos in the Photos gallery. Photos selected from your device are resized and stored in this browser only; they are not uploaded.
-- In Developer mode, use **Add logo** in the editor banner to select a device image. The logo is automatically resized/compressed and saved in this browser; use **Change logo** or **Remove current logo** to manage it.
+- The original WAOSK logo is bundled at `assets/waosk-logo.png` and is the public default. In Developer mode, **Change logo** selects a browser-local override; uploaded replacements are not deployed to other visitors.
 - Open **Contact** in Developer mode to edit the public email, phone, location, availability, and introductory message.
 - Page text, video links, appearance, and custom colors are stored in this browser using `localStorage`.
 - The default palette uses white surfaces with blue and green accents. Use the sun/moon button to switch between light and dark mode. In Developer mode, **Customize colors** changes the accent and dark mode background; **Reset green, blue & white** restores the palette.
