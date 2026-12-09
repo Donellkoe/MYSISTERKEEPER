@@ -1,6 +1,9 @@
 (() => {
   "use strict";
 
+  const privateEditorHost = location.protocol === "file:" || ["localhost", "127.0.0.1", "[::1]", "::1"].includes(location.hostname) || location.hostname.endsWith(".localhost");
+  if (privateEditorHost) document.body.classList.add("private-editor-available");
+
   const STORAGE_KEY = "mysisterskeeper-site-v1";
   const defaultState = {
     appearance: "light",
@@ -515,6 +518,7 @@
     render();
   });
   document.querySelector("#developer-toggle").addEventListener("click", (event) => {
+    if (!privateEditorHost) return;
     const enabled = !document.body.classList.contains("developer-mode");
     document.body.classList.toggle("developer-mode", enabled);
     event.currentTarget.classList.toggle("is-active", enabled);

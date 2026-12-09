@@ -13,4 +13,4 @@ The Home page is styled as a community mission poster, with the logo, impact are
 - The default palette uses white surfaces with blue and green accents. Use the sun/moon button to switch between light and dark mode. In Developer mode, **Customize colors** changes the accent and dark mode background; **Reset green, blue & white** restores the palette.
 - Videos use YouTube links and play in an embedded player. Add a YouTube watch, share, embed, or Shorts URL.
 
-This is a front-end demo: changes are local to the current browser and are not shared across visitors.
+Developer mode is available only when opening the site locally (`file://`) or on `localhost`; it is hidden on the public GitHub Pages site. This is a static front-end demo, not server-side authentication: edits are local to the current browser and are not shared across visitors.
