@@ -6,8 +6,10 @@
 
   const STORAGE_KEY = "mysisterskeeper-site-v1";
   const bundledLogoPath = "assets/waosk-logo.png";
+  const systemColorScheme = window.matchMedia("(prefers-color-scheme: dark)");
   const defaultState = {
-    appearance: "light",
+    appearance: "system",
+    appearancePreferenceVersion: 1,
     colors: { gold: "#1d5ca6", background: "#0c2645" },
     logo: "",
     pages: [
@@ -86,9 +88,14 @@
         const videosIndex = pages.findIndex((page) => page.id === "videos");
         pages.splice(videosIndex < 0 ? pages.length : videosIndex, 0, clone(photosPage));
       }
+      const savedAppearance = parsed.appearancePreferenceVersion === 1 && ["system", "light", "dark"].includes(parsed.appearance)
+        ? parsed.appearance
+        : "system";
       return {
         ...clone(defaultState),
         ...parsed,
+        appearance: savedAppearance,
+        appearancePreferenceVersion: 1,
         colors: { ...defaultState.colors, ...(parsed.colors || {}) },
         logo: typeof parsed.logo === "string" ? parsed.logo : "",
         contact: { ...defaultState.contact, ...(parsed.contact || {}) },
@@ -137,18 +144,39 @@
     return safePhotoSource(state.logo) || safePhotoSource(bundledLogoPath);
   }
 
+  function activeAppearance() {
+    return state.appearance === "system" ? (systemColorScheme.matches ? "dark" : "light") : state.appearance;
+  }
+
+  function nextAppearancePreference() {
+    const cycle = systemColorScheme.matches ? ["system", "light", "dark"] : ["system", "dark", "light"];
+    return cycle[(cycle.indexOf(state.appearance) + 1) % cycle.length];
+  }
+
   function applyAppearance() {
-    document.body.classList.toggle("light-mode", state.appearance === "light");
-    document.querySelector("#mode-toggle").setAttribute("aria-label", `Switch to ${state.appearance === "light" ? "dark" : "light"} mode`);
-    const color = state.appearance === "light" && state.colors.gold === defaultState.colors.gold ? "#1c5598" : state.colors.gold;
+    const appearance = activeAppearance();
+    const nextPreference = nextAppearancePreference();
+    const toggleLabel = nextPreference === "system" ? "Follow device appearance" : `Switch to ${nextPreference} mode`;
+    const toggle = document.querySelector("#mode-toggle");
+    document.body.classList.toggle("light-mode", appearance === "light");
+    toggle.setAttribute("aria-label", toggleLabel);
+    toggle.title = toggleLabel;
+    const color = appearance === "light" && state.colors.gold === defaultState.colors.gold ? "#1c5598" : state.colors.gold;
     if (/^#[0-9a-f]{6}$/i.test(color)) {
       document.body.style.setProperty("--gold", color);
       document.body.style.setProperty("--gold-strong", color);
       document.body.style.setProperty("--gold-wash", `color-mix(in srgb, ${color} 12%, transparent)`);
     }
     const bg = state.colors.background;
-    if (/^#[0-9a-f]{6}$/i.test(bg) && state.appearance === "dark") document.documentElement.style.setProperty("--page-bg", bg);
+    if (/^#[0-9a-f]{6}$/i.test(bg) && appearance === "dark") document.documentElement.style.setProperty("--page-bg", bg);
+    else document.documentElement.style.removeProperty("--page-bg");
   }
+
+  const syncSystemAppearance = () => {
+    if (state.appearance === "system") applyAppearance();
+  };
+  if (typeof systemColorScheme.addEventListener === "function") systemColorScheme.addEventListener("change", syncSystemAppearance);
+  else systemColorScheme.addListener(syncSystemAppearance);
 
   function applyBrandLogo() {
     const image = document.querySelector("#brand-logo-image");
@@ -519,7 +547,7 @@
 
   document.querySelector("#year").textContent = String(new Date().getFullYear());
   document.querySelector("#mode-toggle").addEventListener("click", () => {
-    state.appearance = state.appearance === "dark" ? "light" : "dark";
+    state.appearance = nextAppearancePreference();
     saveState();
     render();
   });
@@ -794,7 +822,7 @@
     }
     if (event.target.id === "background-color") {
       state.colors.background = event.target.value;
-      if (state.appearance === "dark") document.documentElement.style.setProperty("--page-bg", event.target.value);
+      if (activeAppearance() === "dark") document.documentElement.style.setProperty("--page-bg", event.target.value);
       saveState();
     }
     if (event.target.matches("#video-form input[name='url']")) event.target.setCustomValidity("");
