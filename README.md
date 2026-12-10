@@ -12,7 +12,7 @@ The Home page is styled as a community mission poster, with the logo, impact are
 - The original WAOSK logo is bundled at `assets/waosk-logo.png` and is the public default. In Developer mode, **Change logo** selects a browser-local override; uploaded replacements are not deployed to other visitors.
 - Open **Contact** in Developer mode to edit the public email, phone, location, availability, and introductory message.
 - Page text, video links, appearance, and custom colors are stored in this browser using `localStorage`.
-- The default appearance follows the device’s light/dark setting and updates when that setting changes. Use the moon button to cycle between device, light, and dark appearance; manual choices are stored in this browser. In Developer mode, **Customize colors** changes the accent and dark mode background; **Reset green, blue & white** restores the palette.
+- The default appearance follows the device’s light/dark setting and updates when that setting changes. Use the appearance button to cycle between Auto, Light, and Dark; manual choices are stored in this browser. In Developer mode, **Customize colors** changes the accent and dark mode background; **Reset green, blue & white** restores the palette.
 - Videos use YouTube links and play in an embedded player. Add a YouTube watch, share, embed, or Shorts URL.
 
 Developer mode is available only when opening the site locally (`file://`) or on `localhost`; it is hidden on the public GitHub Pages site. This is a static front-end demo, not server-side authentication: edits are local to the current browser and are not shared across visitors.

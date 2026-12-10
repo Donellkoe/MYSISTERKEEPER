@@ -156,11 +156,13 @@
   function applyAppearance() {
     const appearance = activeAppearance();
     const nextPreference = nextAppearancePreference();
+    const preferenceLabel = state.appearance === "system" ? "Auto" : state.appearance === "light" ? "Light" : "Dark";
     const toggleLabel = nextPreference === "system" ? "Follow device appearance" : `Switch to ${nextPreference} mode`;
     const toggle = document.querySelector("#mode-toggle");
     document.body.classList.toggle("light-mode", appearance === "light");
-    toggle.setAttribute("aria-label", toggleLabel);
-    toggle.title = toggleLabel;
+    document.querySelector("#appearance-label").textContent = preferenceLabel;
+    toggle.setAttribute("aria-label", `${preferenceLabel} appearance; ${toggleLabel}`);
+    toggle.title = `${preferenceLabel} appearance; ${toggleLabel}`;
     const color = appearance === "light" && state.colors.gold === defaultState.colors.gold ? "#1c5598" : state.colors.gold;
     if (/^#[0-9a-f]{6}$/i.test(color)) {
       document.body.style.setProperty("--gold", color);
