@@ -9,7 +9,6 @@
   const systemColorScheme = window.matchMedia("(prefers-color-scheme: dark)");
   const defaultState = {
     appearance: "system",
-    appearancePreferenceVersion: 1,
     colors: { gold: "#1d5ca6", background: "#0c2645" },
     logo: "",
     pages: [
@@ -88,14 +87,10 @@
         const videosIndex = pages.findIndex((page) => page.id === "videos");
         pages.splice(videosIndex < 0 ? pages.length : videosIndex, 0, clone(photosPage));
       }
-      const savedAppearance = parsed.appearancePreferenceVersion === 1 && ["system", "light", "dark"].includes(parsed.appearance)
-        ? parsed.appearance
-        : "system";
       return {
         ...clone(defaultState),
         ...parsed,
-        appearance: savedAppearance,
-        appearancePreferenceVersion: 1,
+        appearance: "system",
         colors: { ...defaultState.colors, ...(parsed.colors || {}) },
         logo: typeof parsed.logo === "string" ? parsed.logo : "",
         contact: { ...defaultState.contact, ...(parsed.contact || {}) },
@@ -145,24 +140,12 @@
   }
 
   function activeAppearance() {
-    return state.appearance === "system" ? (systemColorScheme.matches ? "dark" : "light") : state.appearance;
-  }
-
-  function nextAppearancePreference() {
-    const cycle = systemColorScheme.matches ? ["system", "light", "dark"] : ["system", "dark", "light"];
-    return cycle[(cycle.indexOf(state.appearance) + 1) % cycle.length];
+    return systemColorScheme.matches ? "dark" : "light";
   }
 
   function applyAppearance() {
     const appearance = activeAppearance();
-    const nextPreference = nextAppearancePreference();
-    const preferenceLabel = state.appearance === "system" ? "Auto" : state.appearance === "light" ? "Light" : "Dark";
-    const toggleLabel = nextPreference === "system" ? "Follow device appearance" : `Switch to ${nextPreference} mode`;
-    const toggle = document.querySelector("#mode-toggle");
     document.body.classList.toggle("light-mode", appearance === "light");
-    document.querySelector("#appearance-label").textContent = preferenceLabel;
-    toggle.setAttribute("aria-label", `${preferenceLabel} appearance; ${toggleLabel}`);
-    toggle.title = `${preferenceLabel} appearance; ${toggleLabel}`;
     const color = appearance === "light" && state.colors.gold === defaultState.colors.gold ? "#1c5598" : state.colors.gold;
     if (/^#[0-9a-f]{6}$/i.test(color)) {
       document.body.style.setProperty("--gold", color);
@@ -174,9 +157,7 @@
     else document.documentElement.style.removeProperty("--page-bg");
   }
 
-  const syncSystemAppearance = () => {
-    if (state.appearance === "system") applyAppearance();
-  };
+  const syncSystemAppearance = () => applyAppearance();
   if (typeof systemColorScheme.addEventListener === "function") systemColorScheme.addEventListener("change", syncSystemAppearance);
   else systemColorScheme.addListener(syncSystemAppearance);
 
@@ -548,11 +529,6 @@
   }
 
   document.querySelector("#year").textContent = String(new Date().getFullYear());
-  document.querySelector("#mode-toggle").addEventListener("click", () => {
-    state.appearance = nextAppearancePreference();
-    saveState();
-    render();
-  });
   document.querySelector("#developer-toggle").addEventListener("click", (event) => {
     if (!privateEditorHost) return;
     const enabled = !document.body.classList.contains("developer-mode");
