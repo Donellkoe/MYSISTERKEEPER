@@ -58,7 +58,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .toggle-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--subtle); }
 .is-active .toggle-dot { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
 .avatar { display: grid; place-items: center; border-radius: 50%; color: #fff; background: linear-gradient(145deg, var(--green), var(--gold)); font-family: "Playfair Display", serif; font-weight: 700; }
-.avatar-small { width: 32px; height: 32px; font-size: 13px; }
 
 .layout { max-width: 1440px; margin: auto; padding: 29px 4.2% 60px; display: grid; grid-template-columns: 220px minmax(0, 1fr) 250px; gap: 28px; align-items: start; }
 .left-rail, .right-rail { position: sticky; top: 100px; }
@@ -340,7 +339,6 @@ a.contact-value:hover { color: var(--gold); }
   .topbar-actions { gap: 5px; }
   .developer-toggle { min-height: 36px; padding: 7px; }
   .developer-toggle #developer-label { display: none; }
-  .avatar-small { display: none; }
   .layout { display: block; padding: 16px 14px 40px; }
   .left-rail { position: static; }
   .profile-card, .rail-label, .rail-note, .rail-footer { display: none; }
