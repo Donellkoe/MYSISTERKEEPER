@@ -9,6 +9,7 @@
   const systemColorScheme = window.matchMedia("(prefers-color-scheme: dark)");
   const defaultState = {
     appearance: "system",
+    contactDefaultsVersion: 1,
     colors: { gold: "#1d5ca6", background: "#0c2645" },
     logo: "",
     pages: [
@@ -93,13 +94,20 @@
         const videosIndex = pages.findIndex((page) => page.id === "videos");
         pages.splice(videosIndex < 0 ? pages.length : videosIndex, 0, clone(photosPage));
       }
+      const contact = { ...clone(defaultState.contact), ...(parsed.contact || {}) };
+      if (parsed.contactDefaultsVersion !== 1) {
+        for (const field of ["email", "phone", "location", "availability"]) {
+          if (typeof contact[field] !== "string" || !contact[field].trim()) contact[field] = defaultState.contact[field];
+        }
+      }
       return {
         ...clone(defaultState),
         ...parsed,
         appearance: "system",
+        contactDefaultsVersion: 1,
         colors: { ...defaultState.colors, ...(parsed.colors || {}) },
         logo: typeof parsed.logo === "string" ? parsed.logo : "",
-        contact: { ...defaultState.contact, ...(parsed.contact || {}) },
+        contact,
         pages,
         videos: parsed.videos,
         photos: Array.isArray(parsed.photos) ? parsed.photos : clone(defaultState.photos)
