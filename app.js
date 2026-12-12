@@ -50,6 +50,7 @@
       { id: "video-2", title: "The power of showing up", description: "Small moments of care can change everything. A conversation about being there.", url: "https://www.youtube.com/watch?v=ScMzIvxBSi4", duration: "06:18", views: "842 views" },
       { id: "video-3", title: "A note for your heart", description: "Take a breath, take what you need, and remember you belong.", url: "https://www.youtube.com/watch?v=jfKfPfyJRdk", duration: "02:06", views: "2.1k views" }
     ],
+    sponsors: [],
     photos: [
       { id: "photo-founder", url: bundledPhotoPath, caption: "Founder" },
       ...bundledProjectPhotoPaths.map((url, index) => ({
@@ -61,6 +62,7 @@
   };
   const iconByKind = { page: "✦", content: "✧", community: "♡", events: "✳", videos: "▷", contact: "✉", photos: "▧" };
   const maxPhotoCount = 12;
+  const maxSponsorCount = 12;
   const maxPhotoFileSize = 12 * 1024 * 1024;
   const maxCompressedPhotoSize = 250 * 1024;
   const photoCompressionQualities = [0.82, 0.74, 0.66, 0.58, 0.5, 0.42];
@@ -120,6 +122,9 @@
       const savedPhotos = Array.isArray(parsed.photos)
         ? parsed.photos.filter((photo) => photo && !legacySamplePhotoUrls.has(photo.url) && !legacyBundledPhotoPaths.has(photo.url))
         : [];
+      const sponsors = Array.isArray(parsed.sponsors)
+        ? parsed.sponsors.filter((sponsor) => sponsor && typeof sponsor.id === "string" && typeof sponsor.name === "string" && typeof sponsor.logo === "string" && safePhotoSource(sponsor.logo))
+        : clone(defaultState.sponsors);
       let photos = savedPhotos;
       if (parsed.photoDefaultsVersion !== 1) {
         photos = clone(defaultState.photos);
@@ -138,6 +143,7 @@
         contact,
         pages,
         videos: parsed.videos,
+        sponsors,
         photos
       };
     } catch (error) {
@@ -295,7 +301,7 @@
       <div class="poster-page">
       <details class="poster-links">
         <summary class="poster-nav-heading"><span aria-hidden="true">✦</span><span>Explore</span><span class="poster-nav-chevron" aria-hidden="true">⌄</span></summary>
-        <nav class="poster-link-options" aria-label="Explore the site"><button type="button" data-scroll-to="home-community"><span class="poster-link-icon" aria-hidden="true">♡</span><span>Our community</span></button><button type="button" data-scroll-to="home-photos"><span class="poster-link-icon" aria-hidden="true">▧</span><span>More photos</span></button><button type="button" data-scroll-to="home-photos"><span class="poster-link-icon" aria-hidden="true">▧</span><span>Photos</span></button><button type="button" data-scroll-to="home-contact"><span class="poster-link-icon" aria-hidden="true">✉</span><span>Get in touch</span></button></nav>
+        <nav class="poster-link-options" aria-label="Explore the site"><button type="button" data-scroll-to="home-community"><span class="poster-link-icon" aria-hidden="true">♡</span><span>Our community</span></button><button type="button" data-scroll-to="home-photos"><span class="poster-link-icon" aria-hidden="true">▧</span><span>More photos</span></button><button type="button" data-scroll-to="home-photos"><span class="poster-link-icon" aria-hidden="true">▧</span><span>Photos</span></button><button type="button" data-scroll-to="home-sponsors"><span class="poster-link-icon" aria-hidden="true">✧</span><span>Sponsors</span></button><button type="button" data-scroll-to="home-contact"><span class="poster-link-icon" aria-hidden="true">✉</span><span>Get in touch</span></button></nav>
       </details>
       <header class="poster-intro">
         <div class="poster-emblem">${logo ? `<img src="${escapeHtml(logo)}" alt="WE ARE OUR SISTERS KEEPERS logo">` : `<span class="emblem-ring"><span>✦</span><b>♡</b></span>`}</div>
@@ -322,6 +328,7 @@
     <section class="home-explore-section" id="home-community" tabindex="-1" aria-label="Our community">${renderCommunity()}</section>
     <section class="home-explore-section" id="home-photos" tabindex="-1" aria-label="More photos">${renderPhotos()}</section>
     <section class="home-explore-section" id="home-description" tabindex="-1" aria-label="Our mission">${renderHomeDescription()}</section>
+    <section class="home-explore-section" id="home-sponsors" tabindex="-1" aria-label="Our sponsors">${renderSponsors()}</section>
     <section class="home-explore-section" id="home-contact" tabindex="-1" aria-label="Get in touch"><div class="section-title"><h2>Get in touch</h2></div>${renderContact()}</section>`;
   }
 
@@ -333,6 +340,14 @@
         <p>We turn unused land into productive gardens that nourish families and create shared opportunities. Every seed planted, meal shared, and skill learned helps build stronger communities and a brighter future.</p>
         <button class="subtle-link" type="button" data-navigate="videos">Watch our stories <span>→</span></button>
       </div>`;
+  }
+
+  function renderSponsors() {
+    const canEdit = document.body.classList.contains("developer-mode");
+    const addButton = canEdit ? `<button class="pill-button" type="button" data-action="add-sponsor">＋ Add sponsor logo</button>` : "";
+    return `<div class="section-title"><h2>Our sponsors</h2>${addButton}</div>
+      ${state.sponsors.length ? `<div class="sponsor-grid">${state.sponsors.map((sponsor) => `<article class="sponsor-card"><div class="sponsor-logo-frame"><img src="${escapeHtml(safePhotoSource(sponsor.logo))}" alt="${escapeHtml(sponsor.name)} logo" loading="lazy"></div><h3>${escapeHtml(sponsor.name)}</h3>${canEdit ? `<button class="sponsor-remove" type="button" data-delete-sponsor="${escapeHtml(sponsor.id)}">Remove</button>` : ""}</article>`).join("")}</div>` :
+        `<div class="sponsor-empty"><span class="sponsor-placeholder-mark" aria-hidden="true">✦</span><h3>Partner logos</h3><p>${canEdit ? "Add sponsor logos here. Uploads are saved in this browser until they are added to the site assets." : "Sponsor logos will be featured here as our community grows."}</p></div>`}`;
   }
 
   function renderVideos() {
@@ -455,6 +470,16 @@
       <form id="logo-form"><label class="field-label" for="logo-file">Logo image</label><input id="logo-file" name="file" type="file" accept="image/*" required>
       <span class="photo-file-note">PNG, JPEG, or WebP. The image is resized to fit a compact 120 KB limit.</span>
       <div class="editor-actions">${state.logo ? `<button class="subtle-button" type="button" data-action="remove-logo">Remove current logo</button>` : ""}<button class="outline-button" type="button" data-action="close-dialog">Cancel</button><button class="gold-button" type="submit">Save logo</button></div></form>`;
+    dialog.showModal();
+  }
+
+  function openSponsorDialog() {
+    dialog.classList.remove("photo-viewer-dialog");
+    dialog.innerHTML = `<button class="dialog-close" type="button" data-action="close-dialog" aria-label="Close">×</button><h2>Add a sponsor</h2><p>Add the sponsor name and logo. Transparent PNG or WebP logos work best; uploads are compressed and saved in this browser.</p>
+      <form id="sponsor-form"><label class="field-label" for="sponsor-name">Sponsor name</label><input id="sponsor-name" name="name" maxlength="80" required placeholder="Organization name">
+      <label class="field-label" for="sponsor-file">Sponsor logo</label><input id="sponsor-file" name="file" type="file" accept="image/png,image/jpeg,image/webp" required>
+      <span class="photo-file-note">PNG, JPEG, or WebP. Maximum source file size: 12 MB.</span>
+      <div class="editor-actions"><button class="outline-button" type="button" data-action="close-dialog">Cancel</button><button class="gold-button" type="submit">Add sponsor</button></div></form>`;
     dialog.showModal();
   }
 
@@ -649,6 +674,22 @@
       }
       return;
     }
+    const deleteSponsor = target.closest("[data-delete-sponsor]");
+    if (deleteSponsor) {
+      if (!document.body.classList.contains("developer-mode")) return;
+      const sponsor = state.sponsors.find((item) => item.id === deleteSponsor.dataset.deleteSponsor);
+      if (sponsor && window.confirm(`Remove "${sponsor.name}" from the sponsor list?`)) {
+        const previousSponsors = state.sponsors;
+        state.sponsors = state.sponsors.filter((item) => item.id !== sponsor.id);
+        if (!saveState()) {
+          state.sponsors = previousSponsors;
+          return;
+        }
+        render();
+        showToast("Sponsor removed.");
+      }
+      return;
+    }
     const openPhoto = target.closest("[data-open-photo]");
     if (openPhoto) {
       const photo = state.photos.find((item) => item.id === openPhoto.dataset.openPhoto) || defaultState.photos.find((item) => item.id === openPhoto.dataset.openPhoto);
@@ -662,6 +703,7 @@
     if (action === "add-page") openPageDialog();
     if (action === "add-video") openVideoDialog();
     if (action === "add-photo") openPhotoDialog();
+    if (action === "add-sponsor" && document.body.classList.contains("developer-mode")) openSponsorDialog();
     if (action === "edit-logo" && document.body.classList.contains("developer-mode")) openLogoDialog();
     if (action === "remove-logo" && document.body.classList.contains("developer-mode")) {
       state.logo = "";
@@ -753,6 +795,46 @@
       saveState();
       render();
       showToast(prior ? "Video updated." : "Video added.");
+    }
+    if (event.target.id === "sponsor-form") {
+      event.preventDefault();
+      if (!document.body.classList.contains("developer-mode")) {
+        showToast("Turn on Developer mode to add sponsor logos.");
+        return;
+      }
+      const sponsorName = String(new FormData(event.target).get("name")).trim();
+      const file = event.target.querySelector("#sponsor-file").files[0];
+      if (!file) {
+        event.target.querySelector("#sponsor-file").reportValidity();
+        return;
+      }
+      if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
+        showToast("Choose a PNG, JPEG, or WebP logo.");
+        return;
+      }
+      if (state.sponsors.length >= maxSponsorCount) {
+        showToast(`The sponsor list can hold up to ${maxSponsorCount} logos.`);
+        return;
+      }
+      const submitButton = event.target.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+      try {
+        const logo = await compressLogoFile(file);
+        const sponsor = { id: `sponsor-${Date.now()}`, name: sponsorName, logo };
+        const previousSponsors = state.sponsors;
+        state.sponsors = [sponsor, ...state.sponsors];
+        if (!saveState()) {
+          state.sponsors = previousSponsors;
+          submitButton.disabled = false;
+          return;
+        }
+        dialog.close();
+        render();
+        showToast("Sponsor logo added.");
+      } catch (error) {
+        submitButton.disabled = false;
+        showToast(error instanceof Error ? error.message : "Could not process the sponsor logo.");
+      }
     }
     if (event.target.id === "photo-form") {
       event.preventDefault();
