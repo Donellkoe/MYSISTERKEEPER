@@ -21,7 +21,13 @@
       { id: "contact", title: "Contact", icon: "✉", description: "We’d love to hear from you.", content: "", kind: "contact" },
       { id: "about", title: "About us", icon: "◌", description: "What we believe, and how to be part of it.", content: "We believe sisterhood is something we practice. In the listening, the checking in, the shared laughter, and the kindness we give ourselves along the way.\n\nWEAREOURSISTERSKEEPER is a welcoming community for women to connect, learn, and grow together. Come as you are. There is room for you here.", kind: "content" }
     ],
-    contact: { message: "Have a question, idea, or collaboration in mind? We’d love to hear from you.", email: "", phone: "", location: "", availability: "" },
+    contact: {
+      message: "Have a question, idea, or collaboration in mind? We’d love to hear from you.",
+      email: "info@waosk.co.za",
+      phone: "+27 69 150 1046",
+      location: "30 Bauhinia Street, Eldorado Park, Extension 3, Johannesburg, South Africa, 1813",
+      availability: "Monday–Friday, 08:30 AM–16:30 PM"
+    },
     videos: [
       { id: "video-1", title: "Give yourself the same grace", description: "A gentle reminder that you are allowed to be a work in progress.", url: "https://www.youtube.com/watch?v=ysz5S6PUM-U", duration: "03:24", views: "1.2k views" },
       { id: "video-2", title: "The power of showing up", description: "Small moments of care can change everything. A conversation about being there.", url: "https://www.youtube.com/watch?v=ScMzIvxBSi4", duration: "06:18", views: "842 views" },
