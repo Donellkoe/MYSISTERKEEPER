@@ -22,7 +22,7 @@
     "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=960&q=80"
   ]);
   const systemColorScheme = window.matchMedia("(prefers-color-scheme: dark)");
-  const defaultState = {
+  const baseState = {
     appearance: "system",
     contactDefaultsVersion: 1,
     photoDefaultsVersion: 1,
@@ -60,6 +60,15 @@
       }))
     ]
   };
+  const publishedState = window.WAOSK_PUBLISHED_STATE;
+  const defaultState = publishedState && Array.isArray(publishedState.pages) && Array.isArray(publishedState.videos)
+    ? {
+        ...baseState,
+        ...publishedState,
+        colors: { ...baseState.colors, ...(publishedState.colors || {}) },
+        contact: { ...baseState.contact, ...(publishedState.contact || {}) }
+      }
+    : baseState;
   const iconByKind = { page: "✦", content: "✧", community: "♡", events: "✳", videos: "▷", contact: "✉", photos: "▧" };
   const maxPhotoCount = 12;
   const maxSponsorCount = 12;
@@ -90,7 +99,7 @@
 
   function loadState() {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const saved = privateEditorHost ? localStorage.getItem(STORAGE_KEY) : null;
       if (!saved) return clone(defaultState);
       const parsed = JSON.parse(saved);
       if (!parsed || !Array.isArray(parsed.pages) || !Array.isArray(parsed.videos)) return clone(defaultState);
@@ -161,6 +170,20 @@
       showToast("Changes are visible now but could not be saved in this browser.");
       return false;
     }
+  }
+
+  function exportSiteUpdate() {
+    if (!privateEditorHost || !document.body.classList.contains("developer-mode")) return;
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "mysisterskeeper-site-update.json";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast("Update exported. Run publish-site.cmd to publish it.");
   }
 
   function escapeHtml(value) {
@@ -704,6 +727,7 @@
     if (action === "add-video") openVideoDialog();
     if (action === "add-photo") openPhotoDialog();
     if (action === "add-sponsor" && document.body.classList.contains("developer-mode")) openSponsorDialog();
+    if (action === "export-site-update") exportSiteUpdate();
     if (action === "edit-logo" && document.body.classList.contains("developer-mode")) openLogoDialog();
     if (action === "remove-logo" && document.body.classList.contains("developer-mode")) {
       state.logo = "";

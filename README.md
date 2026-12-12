@@ -8,16 +8,17 @@ The Home page is styled as a community mission poster, with the logo, impact are
 
 ## Editing the site
 
-- Turn on **Developer mode** to add, edit, or remove pages, manage videos, and add or remove photos in the Photos gallery. Photos selected from your device are resized and stored in this browser only; they are not uploaded.
-- Open **Explore → Sponsors** to add or remove sponsor names and logos in Developer mode. Uploaded logos are stored in this browser; to publish them for all visitors, add the logo files to the site assets.
-- The original WAOSK logo is bundled at `assets/waosk-logo.png` and is the public default. In Developer mode, **Change logo** selects a browser-local override; uploaded replacements are not deployed to other visitors.
-- The founder photo and project-gallery photos from the uploaded `public_html.zip` are bundled in `assets/community-founder.jpg` and `assets/community-projects/`; the old stock sample photos have been removed from the default gallery. Additional photos added in Developer mode remain local to that browser unless added to the site assets.
-- The public Contact section includes the WAOSK email, phone, Johannesburg address, and weekday hours as bundled website defaults. Open **Contact** in Developer mode to edit these details in your browser; edits are local and do not update the deployed site.
-- Page text, video links, appearance, and custom colors are stored in this browser using `localStorage`.
+- Turn on **Developer mode** to add, edit, or remove pages, manage videos, and add or remove photos in the Photos gallery. Selected photos are resized and stored in this browser until you publish an update.
+- Open **Explore → Sponsors** to add or remove sponsor names and logos in Developer mode. Sponsor uploads are stored in this browser until you publish an update.
+- To publish local edits, enable Developer mode, select **Export to publish**, then run `publish-site.cmd` from the project folder and choose the downloaded update file. The helper validates the update, checks that the current branch is the GitHub Pages source branch, and asks for confirmation before committing and pushing; GitHub CLI and Git authentication must be configured on the computer.
+- The original WAOSK logo is bundled at `assets/waosk-logo.png` and is the public default. **Change logo** selects a browser-local override, which is included when you publish an update.
+- The founder photo and project-gallery photos from the uploaded `public_html.zip` are bundled in `assets/community-founder.jpg` and `assets/community-projects/`; the old stock sample photos have been removed from the default gallery. Additional photos added in Developer mode are included when you publish an update.
+- The public Contact section includes the WAOSK email, phone, Johannesburg address, and weekday hours as bundled website defaults. Open **Contact** in Developer mode to edit the details locally; publish an update to share them with visitors.
+- Page text, video links, appearance, and custom colors are stored in this browser using `localStorage` and included when you publish an update.
 - The appearance automatically follows the device’s light/dark setting and updates when that setting changes. In Developer mode, **Customize colors** changes the accent and dark mode background; **Reset green, blue & white** restores the palette.
 - Videos use YouTube links and play in an embedded player. Add a YouTube watch, share, embed, or Shorts URL.
 
-Developer mode is available only when opening the site locally (`file://`) or on `localhost`; it is hidden on the public GitHub Pages site. This is a static front-end demo, not server-side authentication: edits are local to the current browser and are not shared across visitors.
+Developer mode is available only when opening the site locally (`file://`) or on `localhost`; it is hidden on the public GitHub Pages site. Browser edits are local until exported and published with the helper; the website never stores GitHub credentials.
 
 ## Custom domain DNS
 
