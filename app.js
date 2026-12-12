@@ -61,7 +61,7 @@
     ]
   };
   const publishedState = window.WAOSK_PUBLISHED_STATE;
-  const defaultState = publishedState && Array.isArray(publishedState.pages) && Array.isArray(publishedState.videos)
+  const defaultState = publishedState && typeof publishedState === "object" && !Array.isArray(publishedState)
     ? {
         ...baseState,
         ...publishedState,
