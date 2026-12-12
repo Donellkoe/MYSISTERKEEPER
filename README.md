@@ -4,7 +4,7 @@ A responsive, community-style website built with plain HTML, CSS, and JavaScript
 
 The requested custom address is [https://waosk.com](https://waosk.com). It is not active yet because its DNS records do not currently resolve; the published site remains at https://donellkoe.github.io/MYSISTERKEEPER/ until DNS is ready.
 
-The Home page is styled as a community mission poster, with the logo, impact areas, a gallery of bundled project photos, mission statement, and contact details. The Explore menu’s **Photos** button opens the full gallery.
+The Home page is styled as a community mission poster, with the logo, impact areas, a gallery of bundled project photos, a mission description, and contact details. The Explore menu’s **Photos** button opens the full gallery; the editable video gallery remains on the Videos page.
 
 ## Editing the site
 

@@ -321,8 +321,18 @@
     </div>
     <section class="home-explore-section" id="home-community" tabindex="-1" aria-label="Our community">${renderCommunity()}</section>
     <section class="home-explore-section" id="home-photos" tabindex="-1" aria-label="More photos">${renderPhotos()}</section>
-    <section class="home-explore-section" id="home-videos" tabindex="-1" aria-label="Videos">${renderVideos()}</section>
+    <section class="home-explore-section" id="home-description" tabindex="-1" aria-label="Our mission">${renderHomeDescription()}</section>
     <section class="home-explore-section" id="home-contact" tabindex="-1" aria-label="Get in touch"><div class="section-title"><h2>Get in touch</h2></div>${renderContact()}</section>`;
+  }
+
+  function renderHomeDescription() {
+    return `<div class="section-title"><h2>Our mission</h2></div>
+      <div class="content-card home-description">
+        <h3>From waste land to Grace land</h3>
+        <p>WEAREOURSISTERSKEEPER feeds, educates, and empowers our community through a feeding scheme, community development, and farming initiatives.</p>
+        <p>We turn unused land into productive gardens that nourish families and create shared opportunities. Every seed planted, meal shared, and skill learned helps build stronger communities and a brighter future.</p>
+        <button class="subtle-link" type="button" data-navigate="videos">Watch our stories <span>→</span></button>
+      </div>`;
   }
 
   function renderVideos() {
