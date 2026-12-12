@@ -6,6 +6,15 @@
 
   const STORAGE_KEY = "mysisterskeeper-site-v1";
   const bundledLogoPath = "assets/waosk-logo.png";
+  const bundledPhotoPath = "assets/community-founder.png";
+  const bundledAssetPaths = new Set([bundledLogoPath, bundledPhotoPath]);
+  const legacySamplePhotoUrls = new Set([
+    "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=960&q=80",
+    "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=960&q=80",
+    "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=960&q=80",
+    "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=960&q=80",
+    "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=960&q=80"
+  ]);
   const systemColorScheme = window.matchMedia("(prefers-color-scheme: dark)");
   const defaultState = {
     appearance: "system",
@@ -35,11 +44,7 @@
       { id: "video-3", title: "A note for your heart", description: "Take a breath, take what you need, and remember you belong.", url: "https://www.youtube.com/watch?v=jfKfPfyJRdk", duration: "02:06", views: "2.1k views" }
     ],
     photos: [
-      { id: "photo-1", url: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=960&q=80", caption: "Making room for one another." },
-      { id: "photo-2", url: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=960&q=80", caption: "The joy of being together." },
-      { id: "photo-3", url: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=960&q=80", caption: "Little moments, lasting memories." },
-      { id: "photo-4", url: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=960&q=80", caption: "Every sister has a story." },
-      { id: "photo-5", url: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=960&q=80", caption: "Growing a better future." }
+      { id: "photo-founder", url: bundledPhotoPath, caption: "Founder" }
     ]
   };
   const iconByKind = { page: "✦", content: "✧", community: "♡", events: "✳", videos: "▷", contact: "✉", photos: "▧" };
@@ -100,6 +105,9 @@
           if (typeof contact[field] !== "string" || !contact[field].trim()) contact[field] = defaultState.contact[field];
         }
       }
+      const photos = Array.isArray(parsed.photos)
+        ? parsed.photos.filter((photo) => photo && !legacySamplePhotoUrls.has(photo.url))
+        : [];
       return {
         ...clone(defaultState),
         ...parsed,
@@ -110,7 +118,7 @@
         contact,
         pages,
         videos: parsed.videos,
-        photos: Array.isArray(parsed.photos) ? parsed.photos : clone(defaultState.photos)
+        photos: photos.length ? photos : clone(defaultState.photos)
       };
     } catch (error) {
       console.error("Could not load saved WEAREOURSISTERSKEEPER settings.", error);
@@ -145,7 +153,7 @@
   function safePhotoSource(value) {
     const url = safeImageUrl(value);
     if (url) return url;
-    if (value === bundledLogoPath) return new URL(bundledLogoPath, document.baseURI).href;
+    if (bundledAssetPaths.has(value)) return new URL(value, document.baseURI).href;
     return /^data:image\/(?:jpeg|png|webp);base64,[\w+/]+=*$/.test(String(value)) ? value : "";
   }
 
