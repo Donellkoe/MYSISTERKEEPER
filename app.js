@@ -65,7 +65,7 @@
   const maxCompressedPhotoSize = 250 * 1024;
   const photoCompressionQualities = [0.82, 0.74, 0.66, 0.58, 0.5, 0.42];
   const communityCards = [
-    { icon: "☕", title: "The Kitchen Table", text: "Come as you are. Honest conversations, everyday wins, and a listening ear." },
+    { icon: "🍲", title: "Feeding Scheme", text: "Nourishing our community through food support and shared care.", actionLabel: "Contact us", actionTarget: "contact" },
     { icon: "✿", title: "Growing Together", text: "A gentle space for goals, new beginnings, and becoming who you want to be." },
     { icon: "♡", title: "Care Circle", text: "For the days when you need a little extra support—and the days you can offer it." },
     { icon: "✧", title: "Mothers & More", text: "Real talk, shared wisdom, and connection through every season of caregiving." }
@@ -358,7 +358,7 @@
   }
 
   function renderCommunity() {
-    return `<div class="section-title"><h2>There’s a circle for you</h2><p>Find your people and join in</p></div><div class="community-grid">${communityCards.map((card) => `<article class="community-card"><div class="community-icon">${card.icon}</div><h3>${escapeHtml(card.title)}</h3><p>${escapeHtml(card.text)}</p><button class="subtle-link" type="button" data-action="join-circle">Explore circle <span>→</span></button></article>`).join("")}</div>`;
+    return `<div class="section-title"><h2>There’s a circle for you</h2><p>Find your people and join in</p></div><div class="community-grid">${communityCards.map((card) => `<article class="community-card"><div class="community-icon">${card.icon}</div><h3>${escapeHtml(card.title)}</h3><p>${escapeHtml(card.text)}</p>${card.actionTarget ? `<button class="subtle-link" type="button" data-navigate="${escapeHtml(card.actionTarget)}">${escapeHtml(card.actionLabel)} <span>→</span></button>` : `<button class="subtle-link" type="button" data-action="join-circle">Explore circle <span>→</span></button>`}</article>`).join("")}</div>`;
   }
 
   function renderEvents() {
