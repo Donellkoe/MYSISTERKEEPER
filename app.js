@@ -6,8 +6,14 @@
 
   const STORAGE_KEY = "mysisterskeeper-site-v1";
   const bundledLogoPath = "assets/waosk-logo.png";
-  const bundledPhotoPath = "assets/community-founder.png";
-  const bundledAssetPaths = new Set([bundledLogoPath, bundledPhotoPath]);
+  const bundledPhotoPath = "assets/community-founder.jpg";
+  const legacyBundledPhotoPaths = new Set(["assets/community-founder.png"]);
+  const bundledProjectPhotoPaths = [
+    ...Array.from({ length: 6 }, (_, index) => `assets/community-projects/project-${index + 1}.jpg`),
+    ...Array.from({ length: 13 }, (_, index) => `assets/community-projects/p${index + 7}.jpeg`),
+    ...Array.from({ length: 15 }, (_, index) => `assets/community-projects/p${index + 33}.jpeg`)
+  ];
+  const bundledAssetPaths = new Set([bundledLogoPath, bundledPhotoPath, ...bundledProjectPhotoPaths]);
   const legacySamplePhotoUrls = new Set([
     "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=960&q=80",
     "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=960&q=80",
@@ -19,6 +25,7 @@
   const defaultState = {
     appearance: "system",
     contactDefaultsVersion: 1,
+    photoDefaultsVersion: 1,
     colors: { gold: "#1d5ca6", background: "#0c2645" },
     logo: "",
     pages: [
@@ -44,7 +51,12 @@
       { id: "video-3", title: "A note for your heart", description: "Take a breath, take what you need, and remember you belong.", url: "https://www.youtube.com/watch?v=jfKfPfyJRdk", duration: "02:06", views: "2.1k views" }
     ],
     photos: [
-      { id: "photo-founder", url: bundledPhotoPath, caption: "Founder" }
+      { id: "photo-founder", url: bundledPhotoPath, caption: "Founder" },
+      ...bundledProjectPhotoPaths.map((url, index) => ({
+        id: `project-photo-${index + 1}`,
+        url,
+        caption: `Community project ${index + 1}`
+      }))
     ]
   };
   const iconByKind = { page: "✦", content: "✧", community: "♡", events: "✳", videos: "▷", contact: "✉", photos: "▧" };
@@ -105,20 +117,28 @@
           if (typeof contact[field] !== "string" || !contact[field].trim()) contact[field] = defaultState.contact[field];
         }
       }
-      const photos = Array.isArray(parsed.photos)
-        ? parsed.photos.filter((photo) => photo && !legacySamplePhotoUrls.has(photo.url))
+      const savedPhotos = Array.isArray(parsed.photos)
+        ? parsed.photos.filter((photo) => photo && !legacySamplePhotoUrls.has(photo.url) && !legacyBundledPhotoPaths.has(photo.url))
         : [];
+      let photos = savedPhotos;
+      if (parsed.photoDefaultsVersion !== 1) {
+        photos = clone(defaultState.photos);
+        for (const photo of savedPhotos) {
+          if (!photos.some((bundledPhoto) => bundledPhoto.id === photo.id || bundledPhoto.url === photo.url)) photos.push(photo);
+        }
+      }
       return {
         ...clone(defaultState),
         ...parsed,
         appearance: "system",
         contactDefaultsVersion: 1,
+        photoDefaultsVersion: 1,
         colors: { ...defaultState.colors, ...(parsed.colors || {}) },
         logo: typeof parsed.logo === "string" ? parsed.logo : "",
         contact,
         pages,
         videos: parsed.videos,
-        photos: photos.length ? photos : clone(defaultState.photos)
+        photos
       };
     } catch (error) {
       console.error("Could not load saved WEAREOURSISTERSKEEPER settings.", error);
@@ -275,7 +295,7 @@
       <div class="poster-page">
       <details class="poster-links">
         <summary class="poster-nav-heading"><span aria-hidden="true">✦</span><span>Explore</span><span class="poster-nav-chevron" aria-hidden="true">⌄</span></summary>
-        <nav class="poster-link-options" aria-label="Explore the site"><button type="button" data-scroll-to="home-community"><span class="poster-link-icon" aria-hidden="true">♡</span><span>Our community</span></button><button type="button" data-scroll-to="home-photos"><span class="poster-link-icon" aria-hidden="true">▧</span><span>More photos</span></button><button type="button" data-scroll-to="home-videos"><span class="poster-link-icon" aria-hidden="true">▧</span><span>Photos</span></button><button type="button" data-scroll-to="home-contact"><span class="poster-link-icon" aria-hidden="true">✉</span><span>Get in touch</span></button></nav>
+        <nav class="poster-link-options" aria-label="Explore the site"><button type="button" data-scroll-to="home-community"><span class="poster-link-icon" aria-hidden="true">♡</span><span>Our community</span></button><button type="button" data-scroll-to="home-photos"><span class="poster-link-icon" aria-hidden="true">▧</span><span>More photos</span></button><button type="button" data-scroll-to="home-photos"><span class="poster-link-icon" aria-hidden="true">▧</span><span>Photos</span></button><button type="button" data-scroll-to="home-contact"><span class="poster-link-icon" aria-hidden="true">✉</span><span>Get in touch</span></button></nav>
       </details>
       <header class="poster-intro">
         <div class="poster-emblem">${logo ? `<img src="${escapeHtml(logo)}" alt="WE ARE OUR SISTERS KEEPERS logo">` : `<span class="emblem-ring"><span>✦</span><b>♡</b></span>`}</div>
@@ -747,7 +767,8 @@
         showToast("Choose no more than 8 pictures at a time.");
         return;
       }
-      if (state.photos.length + files.length + (url ? 1 : 0) > maxPhotoCount) {
+      const customPhotoCount = state.photos.filter((photo) => !bundledAssetPaths.has(photo.url)).length;
+      if (customPhotoCount + files.length + (url ? 1 : 0) > maxPhotoCount) {
         showToast(`The gallery can hold up to ${maxPhotoCount} photos.`);
         return;
       }
